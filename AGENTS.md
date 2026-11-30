@@ -1,0 +1,3 @@
+# Passport Camera Link
+
+ESP-IDF native development targets ESP32-C3 with 8 MB flash and no PSRAM. Reuse the pinned official BSP and consult its hardware definitions. Keep hardware, camera transport, application logic and UI separate. Do not commit credentials, device identifiers, raw logs, firmware backups or licensed Canon materials. Camera addresses and Wi-Fi credentials are local configuration, never fixed source values. Use a mock camera for automated tests. Do not flash, erase, alter eFuses, operate a real camera or publish without explicit authorization. Report build, host tests and device tests separately. Preserve upstream licensing and do not reuse the upstream demo UI.
