@@ -1,15 +1,27 @@
 # Passport Camera Link
 
-ESP32-C3-based independent Canon CCAPI controller. Phase 2 establishes an upstream build baseline. Camera application functionality is not implemented.
+Passport Camera Link is an early-stage firmware project to turn a FoloToy AI Passport into a standalone Wi-Fi controller for compatible Canon cameras using Canon's Camera Control API (CCAPI).
 
-## Reproduce the upstream baseline
+## Project status
 
-Initialize the pinned source with `git submodule update --init --recursive`, activate ESP-IDF 5.5.3, then run `./tools/validate.sh` in `upstream/ai-passport`. The official source is MIT licensed. This builds the official demo and does not flash a device.
+The public branch contains the Phase 2 build baseline for the ESP32-C3 target. It pins the official FoloToy firmware as a Git submodule to retain the board support package (BSP), dependency lockfile, and validation workflow. Camera control and a dedicated UI are planned. See the [Phase 2 build notes](docs/phase-2.md) for the baseline details.
+
+## Build the upstream demo
+
+From the repository root, initialize the pinned submodule. Then activate ESP-IDF 5.5.3 and run the upstream validation script.
+
+```sh
+git submodule update --init --recursive
+cd upstream/ai-passport
+./tools/validate.sh
+```
+
+This builds the official demo without flashing the device. The upstream FoloToy firmware is MIT-licensed.
 
 ## Roadmap
 
-Phase 3 should introduce a mock CCAPI server and a small host-tested client with capability discovery, bounded JSON parsing and configurable endpoint. Add connection management, camera state and a new UI incrementally after memory budgets and device behavior are measured. Direct camera Wi-Fi provisioning and real-camera tests require separate validation.
+- Develop a CCAPI client against a synthetic camera server, with capability discovery, bounded JSON parsing, and a configurable endpoint.
+- Add connection management, camera state, and a dedicated UI after measuring device behavior and memory use.
+- Validate direct camera Wi-Fi provisioning and compatibility on hardware.
 
-## Decision
-
-Pin the upstream repository as a Git submodule to retain its BSP, lockfile, license and validation workflow. Develop PCL separately against the BSP after its integration requirements are established. The current upstream build is a baseline rather than the PCL application. No credentials or camera endpoint belong in tracked files.
+Keep Wi-Fi credentials and camera addresses in local configuration.
